@@ -1,0 +1,89 @@
+.vc-mbti-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 18px;
+    margin-left: 4px;
+    padding: 0 7px 0 5px;
+    vertical-align: middle;
+    border: 1px solid color-mix(in srgb, var(--mbti) 45%, transparent);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--mbti) 16%, transparent);
+    color: var(--text-default);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.vc-mbti-badge svg {
+    color: var(--mbti);
+}
+
+.vc-mbti-badge:hover,
+.vc-mbti-type:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--mbti) 30%, transparent);
+}
+
+.vc-mbti-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 16px;
+}
+
+.vc-mbti-result {
+    display: grid;
+    grid-template-columns: 44px 1fr 72px;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-default);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-mbti-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--mbti) 15%, transparent);
+}
+
+.vc-mbti-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--mbti);
+}
+
+.vc-mbti-count {
+    text-align: right;
+    font-weight: 400;
+}
+
+.vc-mbti-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.vc-mbti-type {
+    padding: 10px 0;
+    border: 1px solid transparent;
+    border-bottom: 3px solid var(--mbti);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--mbti) 12%, transparent);
+    color: var(--text-default);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vc-mbti-type[aria-pressed="true"] {
+    border-color: var(--mbti);
+    background: color-mix(in srgb, var(--mbti) 40%, transparent);
+}
+
+.vc-mbti-type:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
