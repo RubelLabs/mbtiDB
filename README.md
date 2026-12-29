@@ -2,7 +2,18 @@
 
 A Vencord userplugin for crowdsourced MBTI voting. The top-voted type shows next to names in chat and on profiles. Click a badge to see the breakdown or vote.
 
-## Install
+## Browser extension (Chrome, Edge, Brave)
+
+For Discord in the browser, not the desktop app.
+
+1. Download `vencord-mbtidb-chrome.zip` from Releases and unzip it into a folder you'll keep.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and pick that folder.
+4. Disable the official Vencord extension if you have it, reload Discord and enable **mbtiDB** in Vencord's plugin settings.
+
+Logging in here asks you to paste the redirected address into the plugin settings once. The extension doesn't update itself.
+
+## Install on desktop
 
 You need [Git](https://git-scm.com/downloads), [Node.js](https://nodejs.org) 22+ and pnpm (`npm install -g pnpm`).
 
@@ -10,7 +21,7 @@ You need [Git](https://git-scm.com/downloads), [Node.js](https://nodejs.org) 22+
 git clone https://github.com/Vendicated/Vencord
 cd Vencord
 pnpm install --frozen-lockfile
-git clone https://github.com/RubelLabs/mbtiDB src/userplugins/mbtiDB
+git clone https://github.com/YOURNAME/mbtiDB src/userplugins/mbtiDB
 pnpm build
 pnpm inject
 ```
