@@ -11,7 +11,7 @@ For Discord in the browser, not the desktop app.
 3. Click **Load unpacked** and pick that folder.
 4. Disable the official Vencord extension if you have it, reload Discord and enable **mbtiDB** in Vencord's plugin settings.
 
-Logging in here asks you to paste the redirected address into the plugin settings once. The extension doesn't update itself.
+The extension doesn't update itself.
 
 ## Install on desktop
 
@@ -40,7 +40,7 @@ To update: `git pull` inside `src/userplugins/mbtiDB`, then `pnpm build` in the 
 
 ## Run your own database
 
-Create a Supabase project with Discord login, add `http://localhost:54545/mbtidb-callback` to its redirect URLs, run `schema.sql` in the SQL Editor, then put your project URL and publishable key in the plugin settings.
+Create a Supabase project with Discord login, add `http://localhost:54545/mbtidb-callback` and `https://discord.com/app?mbtidb=1` to its redirect URLs, run `schema.sql` in the SQL Editor, then put your project URL and publishable key in the plugin settings.
 
 ## Note
 
