@@ -21,7 +21,7 @@ You need [Git](https://git-scm.com/downloads), [Node.js](https://nodejs.org) 22+
 git clone https://github.com/Vendicated/Vencord
 cd Vencord
 pnpm install --frozen-lockfile
-git clone https://github.com/YOURNAME/mbtiDB src/userplugins/mbtiDB
+git clone https://github.com/RubelLabs/mbtiDB src/userplugins/mbtiDB
 pnpm build
 pnpm inject
 ```
