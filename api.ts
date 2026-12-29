@@ -3,7 +3,8 @@ import { OptionType } from "@utils/types";
 
 import type { MbtiType, Session, Tally, TokenResponse } from "./types";
 
-const REDIRECT_URL = "http://localhost:54545/mbtidb-callback";
+// The browser extension can't listen on a port, so there the login returns to Discord itself
+const REDIRECT_URL = IS_WEB ? `${location.origin}/app?mbtidb=1` : "http://localhost:54545/mbtidb-callback";
 const TALLY_TTL = 5 * 60_000;
 const ERROR_TTL = 30_000;
 const BATCH_DELAY = 50;
@@ -85,7 +86,38 @@ export async function startLogin(): Promise<string> {
     return `${settings.store.supabaseUrl.replace(/\/+$/, "")}/auth/v1/authorize?${params}`;
 }
 
-/** Takes the localhost URL the browser was redirected to */
+const CHANNEL = "mbtidb-login";
+
+// Runs in the login tab: hand the code to the tab that started the login, then close.
+// The navigation entry keeps the original URL even if Discord has already rewritten it.
+if (IS_WEB) {
+    const landed = performance.getEntriesByType("navigation")[0]?.name ?? location.href;
+    if (new URL(landed).searchParams.has("mbtidb")) {
+        const channel = new BroadcastChannel(CHANNEL);
+        channel.postMessage(landed);
+        channel.close();
+        window.close();
+    }
+}
+
+/** Browser only: resolves with the URL the login tab landed on */
+export function waitForWebRedirect(): Promise<string> {
+    return new Promise((resolve, reject) => {
+        const channel = new BroadcastChannel(CHANNEL);
+        const timer = setTimeout(() => {
+            channel.close();
+            reject(new Error("Login timed out, try again"));
+        }, 5 * 60_000);
+
+        channel.onmessage = ({ data }) => {
+            clearTimeout(timer);
+            channel.close();
+            resolve(data);
+        };
+    });
+}
+
+/** Takes the URL Supabase redirected to */
 export async function finishLogin(pastedUrl: string): Promise<void> {
     const params = new URL(pastedUrl.trim()).searchParams;
     const code = params.get("code");
