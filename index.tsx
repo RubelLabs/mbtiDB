@@ -4,7 +4,7 @@ import ErrorBoundary from "@components/ErrorBoundary";
 import { Paragraph } from "@components/Paragraph";
 import definePlugin, { PluginNative } from "@utils/types";
 import { User } from "@vencord/discord-types";
-import { Menu, useState } from "@webpack/common";
+import { Menu, TextInput, useState } from "@webpack/common";
 
 import { clearCache, finishLogin, isLoggedIn, logout, settings, startLogin } from "./api";
 import { MbtiIcon, openVoteModal, typeStyle, useTally } from "./VoteModal";
@@ -36,12 +36,16 @@ function LoginPanel() {
     const [loggedIn, setLoggedIn] = useState(isLoggedIn());
     const [waiting, setWaiting] = useState(false);
     const [status, setStatus] = useState("");
+    const [url, setUrl] = useState("");
 
     async function login() {
         setWaiting(true);
         setStatus("");
         try {
-            await finishLogin(await Native.waitForRedirect(await startLogin()));
+            const authUrl = await startLogin();
+            // The browser extension has no native side to catch the redirect, so the address is pasted instead
+            if (IS_WEB) return VencordNative.native.openExternal(authUrl);
+            await finishLogin(await Native.waitForRedirect(authUrl));
             setLoggedIn(true);
         } catch (e) {
             setStatus(e instanceof Error ? e.message : String(e));
@@ -60,7 +64,16 @@ function LoginPanel() {
     return (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <Button onClick={login}>Log in with Discord</Button>
-            {waiting && <Paragraph>Authorize in your browser. Click the button again if you closed the page.</Paragraph>}
+            {!IS_WEB && waiting && <Paragraph>Authorize in your browser. Click the button again if you closed the page.</Paragraph>}
+            {IS_WEB && (
+                <>
+                    <Paragraph>After authorizing, the page will fail to load. That's expected: copy its address and paste it here.</Paragraph>
+                    <TextInput value={url} onChange={setUrl} placeholder="http://localhost:54545/mbtidb-callback?code=..." />
+                    <Button disabled={!url} onClick={() => finishLogin(url).then(() => setLoggedIn(true), e => setStatus(String(e.message)))}>
+                        Finish login
+                    </Button>
+                </>
+            )}
             {status && <Paragraph>{status}</Paragraph>}
         </div>
     );
